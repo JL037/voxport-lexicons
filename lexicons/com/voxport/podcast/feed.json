@@ -1,0 +1,77 @@
+{
+  "lexicon": 1,
+  "id": "com.voxport.podcast.feed",
+  "revision": 1,
+  "description": "RSS feed configuration for a podcast series",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["series", "format", "createdAt"],
+        "properties": {
+          "series": {
+            "type": "ref",
+            "ref": "com.voxport.podcast.series",
+            "description": "Reference to parent series"
+          },
+          "format": {
+            "type": "string",
+            "description": "Feed format type",
+            "knownValues": ["rss2", "atom", "json"],
+            "default": "rss2"
+          },
+          "slug": {
+            "type": "string",
+            "description": "URL slug for feed (e.g., 'feed.xml')",
+            "maxLength": 64,
+            "default": "feed.xml"
+          },
+          "includeEpisodes": {
+            "type": "integer",
+            "description": "Number of episodes to include (0 = all)",
+            "default": 50,
+            "minimum": 0
+          },
+          "distribution": {
+            "type": "array",
+            "description": "Platform distribution settings",
+            "items": { "type": "ref", "ref": "#platformDistribution" }
+          },
+          "customRssElements": {
+            "type": "string",
+            "description": "Custom XML elements to inject into RSS"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "platformDistribution": {
+      "type": "object",
+      "properties": {
+        "platform": {
+          "type": "string",
+          "knownValues": ["apple", "spotify", "youtube", "google", "overcast", "pocketcasts"]
+        },
+        "enabled": { "type": "boolean", "default": true },
+        "externalId": {
+          "type": "string",
+          "description": "Platform's ID for this series (e.g., Apple Podcasts ID)"
+        },
+        "submissionStatus": {
+          "type": "string",
+          "knownValues": ["not_submitted", "pending", "approved", "rejected"],
+          "default": "not_submitted"
+        }
+      }
+    }
+  }
+}
